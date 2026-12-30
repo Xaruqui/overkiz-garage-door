@@ -1,0 +1,13 @@
+{
+  "domain": "overkiz_garage_door",
+  "name": "Overkiz Garage Door",
+  "codeowners": ["@Xaruqui"],
+  "config_flow": true,
+  "dependencies": ["overkiz"],
+  "documentation": "https://github.com/Xaruqui/overkiz-garage-door",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Xaruqui/overkiz-garage-door/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

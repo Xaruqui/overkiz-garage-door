@@ -1,0 +1,308 @@
+{
+ "creationTime": 1501224054000,
+ "lastUpdateTime": 1501224054000,
+ "id": "SETUP-1234-1234-6233",
+ "location": {
+  "creationTime": 1501224054000,
+  "lastUpdateTime": 1536691223000,
+  "city": "* * *",
+  "country": "*",
+  "postalCode": "*",
+  "addressLine1": "*, * * *",
+  "addressLine2": "",
+  "timezone": "Europe/Paris",
+  "longitude": "*",
+  "latitude": "*",
+  "twilightMode": 2,
+  "twilightAngle": "CIVIL",
+  "twilightCity": "paris",
+  "summerSolsticeDuskMinutes": 1290,
+  "winterSolsticeDuskMinutes": 990,
+  "twilightOffsetEnabled": true,
+  "dawnOffset": 0,
+  "duskOffset": -70,
+  "countryCode": "FR"
+ },
+ "gateways": [
+  {
+   "gatewayId": "1234-1234-6233",
+   "type": 29,
+   "subType": 13,
+   "placeOID": "91ba6fe7-704e-4ee3-ab7f-1cb7eb2549a4",
+   "alive": true,
+   "timeReliable": true,
+   "connectivity": {
+    "status": "OK",
+    "protocolVersion": "2021.2.4"
+   },
+   "upToDate": true,
+   "updateStatus": "UP_TO_DATE",
+   "syncInProgress": false,
+   "functions": "INTERNET_AUTHORIZATION,SCENARIO_DOWNLOAD,SCENARIO_AUTO_LAUNCHING,SCENARIO_TELECO_LAUNCHING,INTERNET_UPLOAD,INTERNET_UPDATE,TRIGGERS_SENSORS",
+   "mode": "ACTIVE"
+  }
+ ],
+ "devices": [
+  {
+   "creationTime": 1521964729000,
+   "lastUpdateTime": 1521964729000,
+   "label": "Partial Garage Door",
+   "deviceURL": "io://1234-1234-6233/7433515",
+   "shortcut": false,
+   "controllableName": "io:DiscreteGarageOpenerWithPartialPositionIOComponent",
+   "definition": {
+    "commands": [
+     {
+      "commandName": "close",
+      "nparams": 0
+     },
+     {
+      "commandName": "open",
+      "nparams": 0
+     },
+     {
+      "commandName": "partialPosition",
+      "nparams": 0
+     },
+     {
+      "commandName": "stop",
+      "nparams": 0
+     },
+     {
+      "commandName": "advancedRefresh",
+      "nparams": 2
+     },
+     {
+      "commandName": "readManufacturerData",
+      "nparams": 1
+     }
+    ],
+    "states": [
+     {
+      "type": "DiscreteState",
+      "values": [
+       "closed",
+       "open",
+       "partial"
+      ],
+      "qualifiedName": "core:OpenClosedPartialState"
+     },
+     {
+      "type": "DiscreteState",
+      "values": [
+       "available",
+       "unavailable"
+      ],
+      "qualifiedName": "core:StatusState"
+     }
+    ],
+    "widgetName": "PositionableGarageDoorWithPartialPosition",
+    "uiProfiles": [
+     "OpenClose"
+    ],
+    "uiClass": "GarageDoor",
+    "qualifiedName": "io:DiscreteGarageOpenerWithPartialPositionIOComponent",
+    "type": "ACTUATOR"
+   },
+   "states": [
+    {
+     "name": "core:StatusState",
+     "type": 3,
+     "value": "available"
+    },
+    {
+     "name": "core:OpenClosedPartialState",
+     "type": 3,
+     "value": "closed"
+    }
+   ],
+   "attributes": [
+    {
+     "name": "core:Manufacturer",
+     "type": 3,
+     "value": "Somfy"
+    },
+    {
+     "name": "core:SupportedReadableManufacturerData",
+     "type": 10,
+     "value": [
+      "current_position"
+     ]
+    }
+   ],
+   "available": true,
+   "enabled": true,
+   "placeOID": "bcbb34ef-2241-43a1-9c5b-523aa0563ec3",
+   "widget": "PositionableGarageDoorWithPartialPosition",
+   "type": 1,
+   "oid": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
+   "uiClass": "GarageDoor"
+  }
+ ],
+ "zones": [],
+ "resellerDelegationType": "NEVER",
+ "oid": "03dfef70-2faf-45d8-a333-79ce6cab30ea",
+ "rootPlace": {
+  "creationTime": 1501224054000,
+  "lastUpdateTime": 1501226112000,
+  "label": "Willow House",
+  "type": 200,
+  "oid": "91ba6fe7-704e-4ee3-ab7f-1cb7eb2549a4",
+  "subPlaces": [
+   {
+    "creationTime": 1501226112000,
+    "lastUpdateTime": 1501226112000,
+    "label": "Front Patio",
+    "type": 108,
+    "metadata": "{\"tahoma\":{\"position\":0.75,\"decor\":[]}}",
+    "oid": "f8321fb7-ba88-4acd-85ab-651cc15b0997",
+    "subPlaces": []
+   },
+   {
+    "creationTime": 1501226112000,
+    "lastUpdateTime": 1501226112000,
+    "label": "Entry Hall",
+    "type": 106,
+    "metadata": "{\"tahoma\":{\"position\":0.25,\"decor\":[]}}",
+    "oid": "9f691996-a9bc-410a-b501-d3154de77e38",
+    "subPlaces": []
+   },
+   {
+    "creationTime": 1501226112000,
+    "lastUpdateTime": 1501226112000,
+    "label": "Living Room",
+    "type": 28,
+    "metadata": "{\"tahoma\":{\"position\":-0.25,\"decor\":[]}}",
+    "oid": "bcbb34ef-2241-43a1-9c5b-523aa0563ec3",
+    "subPlaces": []
+   },
+   {
+    "creationTime": 1501226112000,
+    "lastUpdateTime": 1501226112000,
+    "label": "Upstairs",
+    "type": 102,
+    "oid": "50b9c516-c47a-4e19-bb09-771869349f3f",
+    "subPlaces": [
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Reading Nook",
+      "type": 16,
+      "metadata": "{\"tahoma\":{\"order\":0}}",
+      "oid": "4c6de3bc-4f72-486c-853c-12ac36833a11",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1572685264000,
+      "label": "Music Room",
+      "type": 8,
+      "metadata": "{\"tahoma\":{\"order\":3}}",
+      "oid": "eb7f2ac0-953c-4a35-a511-afad8865e3e1",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1572685264000,
+      "label": "Home Library",
+      "type": 8,
+      "metadata": "{\"tahoma\":{\"order\":2}}",
+      "oid": "a4482540-0184-42d5-828f-6a5585371025",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Kitchen",
+      "type": 22,
+      "metadata": "{\"tahoma\":{\"order\":1}}",
+      "oid": "ce6e30e6-a8d1-4285-83f6-3fb56cc0d8c9",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Dining Room",
+      "type": 5,
+      "metadata": "{\"tahoma\":{\"order\":5}}",
+      "oid": "52459599-50ab-4a8e-ac20-72a40209b922",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Office",
+      "type": 6,
+      "metadata": "{\"tahoma\":{\"order\":4}}",
+      "oid": "f4f6bdb1-3228-4da2-8312-7a19f4ef3b55",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Guest Bedroom",
+      "type": 12,
+      "metadata": "{\"tahoma\":{\"order\":6}}",
+      "oid": "1f1d57f8-1471-4737-9498-4c8e312db332",
+      "subPlaces": []
+     }
+    ]
+   },
+   {
+    "creationTime": 1501226112000,
+    "lastUpdateTime": 1501226112000,
+    "label": "Family Wing",
+    "type": 101,
+    "oid": "48200981-d96f-4a75-bcf0-a3c6f0b692dc",
+    "subPlaces": [
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Main Bedroom",
+      "type": 2,
+      "metadata": "{\"tahoma\":{\"order\":2}}",
+      "oid": "972455eb-4f91-4095-bf42-55c234bb6238",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Garage",
+      "type": 1,
+      "metadata": "{\"tahoma\":{\"order\":1}}",
+      "oid": "23eeca0a-9dbc-4e93-ae3d-c8ffe7e3464b",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Kids Room",
+      "type": 14,
+      "metadata": "{\"tahoma\":{\"order\":0}}",
+      "oid": "9b4aeb55-07b3-4088-920e-c08405000ce6",
+      "subPlaces": []
+     },
+     {
+      "creationTime": 1501226112000,
+      "lastUpdateTime": 1501226112000,
+      "label": "Bathroom",
+      "type": 22,
+      "metadata": "{\"tahoma\":{\"order\":3}}",
+      "oid": "e01ee506-b6fb-45d9-98b6-e652508a06e9",
+      "subPlaces": []
+     }
+    ]
+   }
+  ]
+ },
+ "features": [
+  {
+   "name": "tahoma-premium",
+   "source": "GATEWAY_TYPE"
+  },
+  {
+   "name": "tahoma-security",
+   "source": "GATEWAY_TYPE"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+read_motor_data:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: overkiz_garage_door
+    names:
+      required: true
+      example: '["current_position"]'
+      selector:
+        text:
+          multiple: true

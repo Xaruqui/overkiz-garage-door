@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "device_url": "Puerta de garaje"
+        }
+      }
+    },
+    "abort": {
+      "no_doors": "No se ha encontrado ninguna puerta nueva que pueda informar de su estado en la integración Overkiz.",
+      "already_configured": "No se ha encontrado ninguna puerta nueva que pueda informar de su estado en la integración Overkiz."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Rellena los dos tiempos para añadir una puerta con posición en porcentaje.",
+        "data": {
+          "interval_open": "Comprobar cuando está abierta",
+          "interval_closed": "Comprobar cuando está cerrada",
+          "open_time": "Tiempo para abrirse del todo",
+          "close_time": "Tiempo para cerrarse del todo"
+        }
+      }
+    },
+    "error": {
+      "both_times": "Rellena los dos tiempos de recorrido o ninguno."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Comprobar estado ahora"
+      }
+    },
+    "cover": {
+      "position": {
+        "name": "Posición"
+      }
+    }
+  },
+  "services": {
+    "read_motor_data": {
+      "name": "Leer datos del motor",
+      "description": "Lee valores internos del motor. No mueve la puerta.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Puerta de garaje",
+          "description": "La puerta que se quiere leer."
+        },
+        "names": {
+          "name": "Nombres",
+          "description": "Nombres de los valores que se quieren leer."
+        }
+      }
+    }
+  }
+}

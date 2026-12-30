@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "device_url": "Garage door"
+        }
+      }
+    },
+    "abort": {
+      "no_doors": "No new garage door that can report its state was found in the Overkiz integration.",
+      "already_configured": "No new garage door that can report its state was found in the Overkiz integration."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Fill in both travel times to add a door with a position in percent.",
+        "data": {
+          "interval_open": "Check while open",
+          "interval_closed": "Check while closed",
+          "open_time": "Time to open completely",
+          "close_time": "Time to close completely"
+        }
+      }
+    },
+    "error": {
+      "both_times": "Fill in both travel times, or neither."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Check state now"
+      }
+    },
+    "cover": {
+      "position": {
+        "name": "Position"
+      }
+    }
+  },
+  "services": {
+    "read_motor_data": {
+      "name": "Read motor data",
+      "description": "Reads internal values of the motor. Does not move the door.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Garage door",
+          "description": "The garage door to read."
+        },
+        "names": {
+          "name": "Names",
+          "description": "Names of the values to read."
+        }
+      }
+    }
+  }
+}

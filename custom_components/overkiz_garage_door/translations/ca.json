@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "device_url": "Porta de garatge"
+        }
+      }
+    },
+    "abort": {
+      "no_doors": "No s'ha trobat cap porta nova que pugui informar del seu estat a la integració Overkiz.",
+      "already_configured": "No s'ha trobat cap porta nova que pugui informar del seu estat a la integració Overkiz."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Omple els dos temps per afegir una porta amb posició en percentatge.",
+        "data": {
+          "interval_open": "Comprovar quan és oberta",
+          "interval_closed": "Comprovar quan és tancada",
+          "open_time": "Temps per obrir-se del tot",
+          "close_time": "Temps per tancar-se del tot"
+        }
+      }
+    },
+    "error": {
+      "both_times": "Omple els dos temps de recorregut o cap."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Comprova l'estat ara"
+      }
+    },
+    "cover": {
+      "position": {
+        "name": "Posició"
+      }
+    }
+  },
+  "services": {
+    "read_motor_data": {
+      "name": "Llegeix dades del motor",
+      "description": "Llegeix valors interns del motor. No mou la porta.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Porta de garatge",
+          "description": "La porta que es vol llegir."
+        },
+        "names": {
+          "name": "Noms",
+          "description": "Noms dels valors que es volen llegir."
+        }
+      }
+    }
+  }
+}
