@@ -67,6 +67,14 @@ def state_event(value):
     )
 
 
+async def report_state(hass, freezer, clock, client, value):
+    """Deliver a state. A refresh due at the same moment can delay the poll."""
+    client.events = [state_event(value)]
+    for _ in range(3):
+        await tick(hass, freezer, clock, 2.5)
+    assert not client.events
+
+
 def done(exec_id):
     return ExecutionStateChangedEvent(
         name=EventName.EXECUTION_STATE_CHANGED,
@@ -78,8 +86,7 @@ def done(exec_id):
 
 async def test_remote_close_is_noticed(hass, freezer, clock, client, door):
     """The bug: closed with a remote control, HA kept saying open."""
-    client.events = [state_event("open")]
-    await tick(hass, freezer, clock, 6)
+    await report_state(hass, freezer, clock, client, "open")
     assert hass.states.get(core_cover(hass)).state == "open"
     client.execute_action_group.reset_mock()
 
@@ -113,8 +120,7 @@ async def test_slow_pace_when_closed(hass, freezer, clock, client, door):
 
 
 async def test_no_refresh_while_moving(hass, freezer, clock, client, door):
-    client.events = [state_event("open")]
-    await tick(hass, freezer, clock, 6)
+    await report_state(hass, freezer, clock, client, "open")
     await hass.services.async_call(
         "cover", "close_cover", {"entity_id": core_cover(hass)}, blocking=True
     )
@@ -186,8 +192,7 @@ async def test_stop_is_retried(hass, freezer, clock, client, door):
 
 
 async def test_unknown_position_is_refused(hass, freezer, clock, client, door):
-    client.events = [state_event("partial")]
-    await tick(hass, freezer, clock, 6)
+    await report_state(hass, freezer, clock, client, "partial")
     with pytest.raises(ServiceValidationError):
         await hass.services.async_call(
             "cover",
@@ -267,8 +272,7 @@ async def test_late_report_keeps_estimate(hass, freezer, clock, client, door, re
     )
     await tick(hass, freezer, clock, 10.1)
     await tick(hass, freezer, clock, 3)
-    client.events = [state_event(report)]
-    await tick(hass, freezer, clock, 3)
+    await report_state(hass, freezer, clock, client, report)
     for _ in range(5):
         await tick(hass, freezer, clock, 6)
     state = hass.states.get(cover)
@@ -289,8 +293,7 @@ async def test_door_that_did_not_move(hass, freezer, clock, client, door):
 
 
 async def test_opened_with_remote(hass, freezer, clock, client, door):
-    client.events = [state_event("open")]
-    await tick(hass, freezer, clock, 6)
+    await report_state(hass, freezer, clock, client, "open")
     state = hass.states.get(entity(hass, "position", "cover"))
     assert (state.state, state.attributes["current_position"]) == ("open", 100)
 
