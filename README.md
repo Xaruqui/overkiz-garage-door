@@ -28,4 +28,4 @@ It does not replace Overkiz. It uses the connection Overkiz already has, so ther
 - The position cover remains a garage door for HomeKit, which therefore shows only open and closed.
 - `overkiz_garage_door.read_motor_data` reads internal values of the motor, for diagnosis.
 
-Not affiliated with Somfy or Overkiz.
+Unofficial project, not affiliated with or endorsed by Somfy, Overkiz or Home Assistant. Their names are trademarks of their owners and are only used to say what this works with.
